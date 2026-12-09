@@ -4,6 +4,12 @@
  */
 
 import { fixtures } from './fixtures.mjs';
+import { readFileSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 // Simple test runner
 let testsPassed = 0;
@@ -54,6 +60,18 @@ function setupBrowserMocks() {
 setupBrowserMocks();
 
 async function runTests() {
+  console.log('\n=== Testing File Synchronization ===\n');
+
+  await test('bigdatacloud_reverse_geocode.js and .cjs are identical', async () => {
+    const jsPath = join(__dirname, '..', 'bigdatacloud_reverse_geocode.js');
+    const cjsPath = join(__dirname, '..', 'bigdatacloud_reverse_geocode.cjs');
+    
+    const jsContent = readFileSync(jsPath, 'utf-8');
+    const cjsContent = readFileSync(cjsPath, 'utf-8');
+    
+    assert(jsContent === cjsContent, '.js and .cjs files must be identical');
+  });
+
   console.log('\n=== Testing Module Imports ===\n');
 
   await test('ESM import does not throw in mock browser environment', async () => {

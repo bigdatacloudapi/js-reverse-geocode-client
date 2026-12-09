@@ -2,11 +2,14 @@
  * BigDataCloud Free Reverse Geocoding JavaScript Client (CommonJS / Script Tag)
  * For modern ES modules, use bigdatacloud_reverse_geocode.mjs
  *
+ * Note: Due to package.json "type": "module", Node.js treats the .js copy of this file
+ * as ESM. This is harmless for browser script tags but means Node requires .cjs explicitly.
+ *
  * Fair Use Policy: https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api
  *
  * This API is for resolving the current, real-time location of the calling device only.
  * Pre-stored, cached, or externally-sourced coordinates are NOT permitted.
- * Violations result in a 402 error and IP ban.
+ * Violations result in a 402 error and temporary IP ban.
  */
 (function(globalScope) {
   var BDCReverseGeocode = function(localityLanguage, endpoint, server) {

@@ -90,20 +90,19 @@ export default class BDCReverseGeocode {
    * @returns {Promise<Object>} Location data
    */
   async detect() {
+    let coords;
     try {
-      const coords = await this._getGpsCoordinates();
-      return this._callApi({
-        latitude: parseFloat(coords.latitude.toFixed(5)),
-        longitude: parseFloat(coords.longitude.toFixed(5)),
-      });
+      coords = await this._getGpsCoordinates();
     } catch (err) {
       // GPS denied or unavailable — fall back to IP geolocation
-      // Only fall back if it's a geolocation error, not an API error
-      if (err.message && err.message.includes('BigDataCloud')) {
-        throw err;
-      }
       return this._callApi();
     }
+    
+    // GPS succeeded — use coordinates
+    return this._callApi({
+      latitude: parseFloat(coords.latitude.toFixed(5)),
+      longitude: parseFloat(coords.longitude.toFixed(5)),
+    });
   }
 
   /**
@@ -115,20 +114,23 @@ export default class BDCReverseGeocode {
     if (typeof cb !== 'function') return false;
 
     this._getGpsCoordinates()
-      .then((coords) => this._callApi({
-        latitude: parseFloat(coords.latitude.toFixed(5)),
-        longitude: parseFloat(coords.longitude.toFixed(5)),
-      }))
-      .catch((err) => {
-        // If it's an API error (like 402), propagate it
-        if (err.message && err.message.includes('BigDataCloud')) {
-          throw err;
-        }
-        // GPS denied — IP fallback
+      .then((coords) => {
+        // GPS succeeded — use coordinates
+        return this._callApi({
+          latitude: parseFloat(coords.latitude.toFixed(5)),
+          longitude: parseFloat(coords.longitude.toFixed(5)),
+        });
+      })
+      .catch((_err) => {
+        // GPS denied or unavailable — fall back to IP geolocation
         return this._callApi();
       })
       .then((result) => cb(result))
-      .catch((err) => { console.error(err); cb(false); });
+      .catch((err) => {
+        // API error (e.g., 402)
+        console.error(err);
+        cb(false);
+      });
   }
 
   /**

@@ -158,7 +158,7 @@ The API returns a `LocationData` object with the following fields:
 | `fips` | string | FIPS code (US locations only, optional) | — |
 | `csdCode` | string | CSD code (Canadian locations only, optional) | — |
 
-**Note:** Optional fields may be absent or empty strings, particularly for ocean coordinates. The fields `localityName` and `isEuropeanUnion` do not exist in the API response — use `locality` instead.
+**Note:** Optional fields may be absent or empty strings, particularly for ocean coordinates.
 
 For complete field documentation, see the [API documentation](https://www.bigdatacloud.com/docs/api/free-reverse-geocode-to-city-api).
 

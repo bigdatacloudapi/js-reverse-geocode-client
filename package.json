@@ -44,12 +44,10 @@
   "bugs": {
     "url": "https://github.com/bigdatacloudapi/js-reverse-geocode-client/issues"
   },
-  "engines": {
-    "node": ">=22"
-  },
   "scripts": {
+    "prebuild": "cp bigdatacloud_reverse_geocode.cjs bigdatacloud_reverse_geocode.js",
     "test": "node test/test.mjs",
-    "lint": "eslint *.cjs *.mjs",
+    "lint": "eslint *.cjs *.mjs *.js",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
