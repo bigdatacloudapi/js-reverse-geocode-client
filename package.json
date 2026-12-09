@@ -10,11 +10,13 @@
     ".": {
       "types": "./index.d.ts",
       "import": "./bigdatacloud_reverse_geocode.mjs",
-      "require": "./bigdatacloud_reverse_geocode.cjs",
-      "script": "./bigdatacloud_reverse_geocode.cjs"
-    }
+      "require": "./bigdatacloud_reverse_geocode.cjs"
+    },
+    "./bigdatacloud_reverse_geocode.js": "./bigdatacloud_reverse_geocode.js",
+    "./package.json": "./package.json"
   },
   "files": [
+    "bigdatacloud_reverse_geocode.js",
     "bigdatacloud_reverse_geocode.cjs",
     "bigdatacloud_reverse_geocode.mjs",
     "index.d.ts",
@@ -43,7 +45,7 @@
     "url": "https://github.com/bigdatacloudapi/js-reverse-geocode-client/issues"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=22"
   },
   "scripts": {
     "test": "node test/test.mjs",

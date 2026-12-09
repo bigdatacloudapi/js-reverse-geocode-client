@@ -23,7 +23,7 @@ npm install bigdatacloud-reverse-geocode-client
 Or use directly via CDN (script tag):
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/bigdatacloud-reverse-geocode-client@2.0.1/bigdatacloud_reverse_geocode.cjs"></script>
+<script src="https://cdn.jsdelivr.net/npm/bigdatacloud-reverse-geocode-client@2.0.1/bigdatacloud_reverse_geocode.js"></script>
 ```
 
 ---
@@ -67,7 +67,7 @@ For server-side geocoding, use [BigDataCloud's keyed API and SDKs](https://www.b
 ### Script Tag (Legacy)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/bigdatacloud-reverse-geocode-client@2.0.1/bigdatacloud_reverse_geocode.cjs"></script>
+<script src="https://cdn.jsdelivr.net/npm/bigdatacloud-reverse-geocode-client@2.0.1/bigdatacloud_reverse_geocode.js"></script>
 <script>
   var geo = new BDCReverseGeocode();
 
@@ -187,7 +187,7 @@ try {
 
 ## Fair Use Policy
 
-This library uses BigDataCloud's free client-side reverse geocoding API, governed by the [Fair Use Policy for Free Client-Side APIs](https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-apis).
+This library uses BigDataCloud's free client-side reverse geocoding API, governed by the [Fair Use Policy](https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api).
 
 **This API is for client-side use only.** They resolve the current device's real-time GPS location only.
 
@@ -195,13 +195,13 @@ This library uses BigDataCloud's free client-side reverse geocoding API, governe
 
 - **Client-side only** — requests must originate directly from the device being located, not from a server or automated script
 - **Real-time coordinates only** — only live GPS/Wi-Fi coordinates obtained at the moment of the call with `maximumAge: 0` are permitted. Pre-stored, cached, or externally-sourced coordinates are **strictly prohibited**
-- **User consent required** — coordinates must be obtained via the browser Geolocation API with the user's explicit permission
+- **User consent required** — coordinates must be obtained via the browser Geolocation API with the user's permission
 
-**Violations result in HTTP 402 and your IP address being permanently banned.**
+**Violations can result in HTTP 402 and a temporary IP ban; you can ask BigDataCloud to review it.**
 
 ### Server-Side Geocoding
 
-If you need to geocode coordinates you already have, or require server-side geocoding, use the [BigDataCloud Reverse Geocoding API](https://www.bigdatacloud.com/docs/api/reverse-geocode) with a free API key instead — it includes 50,000 free queries per month.
+If you need to geocode coordinates you already have, or require server-side geocoding, use the [BigDataCloud Reverse Geocoding API](https://www.bigdatacloud.com/docs/reverse-geocoding/reverse-geocode-to-city-api) with a free API key instead — it includes 50,000 free queries per month.
 
 **Server-side SDKs:**
 - [Node.js / JavaScript](https://www.bigdatacloud.com/docs/sdks)
@@ -239,9 +239,9 @@ const location: LocationData = await geo.detect();
 
 ## Privacy
 
-This library itself does not log, store, or persist coordinates on the device.
-
 Requests to this free endpoint carry no API key, so BigDataCloud cannot link them to any app, website or person. BigDataCloud does not log requests in full; it keeps only limited samples of request data for service monitoring and abuse prevention. See the [BigDataCloud Privacy and Cookie Policy](https://www.bigdatacloud.com/privacy-and-cookie-policy).
+
+This library itself does not store or log coordinates on the device.
 
 ---
 

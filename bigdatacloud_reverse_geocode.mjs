@@ -2,14 +2,14 @@
  * BigDataCloud Free Reverse Geocoding JavaScript Client (Modern ES Module)
  * https://www.bigdatacloud.com
  *
- * Fair Use Policy: https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-apis
+ * Fair Use Policy: https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api
  *
  * This API is for resolving the current, real-time location of the calling device only.
  * Pre-stored, cached, or externally-sourced coordinates are NOT permitted.
- * Violations result in a 402 error and IP ban.
+ * Violations result in a 402 error and temporary IP ban.
  *
  * GPS-first with automatic IP-based fallback when GPS is denied. No API key required.
- * For legacy script tag usage, see bigdatacloud_reverse_geocode.js
+ * For script tag usage, see bigdatacloud_reverse_geocode.js
  */
 
 export default class BDCReverseGeocode {
@@ -52,7 +52,7 @@ export default class BDCReverseGeocode {
     
     if (response.status === 402) {
       const text = await response.text();
-      throw new Error(`BigDataCloud: Fair use policy violation (HTTP 402). Your IP has been banned. See https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-apis - ${text}`);
+      throw new Error(`BigDataCloud: Fair use policy violation (HTTP 402). Your IP has been temporarily banned. See https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api - ${text}`);
     }
     
     if (!response.ok) {
