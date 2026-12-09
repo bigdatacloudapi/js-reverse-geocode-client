@@ -1,15 +1,23 @@
 /**
- * BigDataCloud Free Reverse Geocoding JavaScript Client (Legacy / Script Tag)
+ * BigDataCloud Free Reverse Geocoding JavaScript Client (CommonJS / Script Tag)
  * For modern ES modules, use bigdatacloud_reverse_geocode.mjs
+ *
+ * Note: Due to package.json "type": "module", Node.js treats the .js copy of this file
+ * as ESM. This is harmless for browser script tags but means Node requires .cjs explicitly.
  *
  * Fair Use Policy: https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api
  *
  * This API is for resolving the current, real-time location of the calling device only.
  * Pre-stored, cached, or externally-sourced coordinates are NOT permitted.
- * Violations result in a 402 error and IP ban.
+ * Violations result in a 402 error and temporary IP ban.
  */
-;(function(_w) {
+(function(globalScope) {
   var BDCReverseGeocode = function(localityLanguage, endpoint, server) {
+    // Check browser environment when instantiated, not at import time
+    if (typeof window === 'undefined' || typeof XMLHttpRequest === 'undefined') {
+      throw new Error('bigdatacloud-reverse-geocode-client: This library is for browser use only. For server-side geocoding, use the BigDataCloud API with an API key: https://www.bigdatacloud.com/docs/sdks');
+    }
+    
     this.endpoint = endpoint || 'reverse-geocode-client';
     this.server = server || 'api.bigdatacloud.net';
     this.localityLanguage = localityLanguage || 'en';
@@ -65,8 +73,11 @@
         if (this.readyState === XMLHttpRequest.DONE) {
           if (this.status === 200) {
             try { cb(JSON.parse(this.responseText)); } catch(e) { cb(false); }
+          } else if (this.status === 402) {
+            console.error('BigDataCloud: Fair use policy violation (HTTP 402). Your IP has been temporarily banned. See https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api');
+            cb(false);
           } else {
-            console.error(this.responseText, this.status);
+            console.error('BigDataCloud API error:', this.status, this.responseText);
             cb(false);
           }
         }
@@ -75,6 +86,14 @@
     }
   };
 
-  _w.BDCReverseGeocode = BDCReverseGeocode;
+  // Only assign to global scope if window is available
+  if (typeof window !== 'undefined') {
+    globalScope.BDCReverseGeocode = BDCReverseGeocode;
+  }
+  
+  // Support CommonJS/Node module exports (but throw on instantiation in Node)
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = BDCReverseGeocode;
+  }
 
-})(window);
+})(typeof window !== 'undefined' ? window : {});

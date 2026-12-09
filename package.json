@@ -1,10 +1,28 @@
 {
   "name": "bigdatacloud-reverse-geocode-client",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Free client-side reverse geocoding — GPS to city/country with automatic IP fallback. No API key needed.",
-  "main": "bigdatacloud_reverse_geocode.js",
-  "module": "bigdatacloud_reverse_geocode.mjs",
   "type": "module",
+  "main": "./bigdatacloud_reverse_geocode.cjs",
+  "module": "./bigdatacloud_reverse_geocode.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./bigdatacloud_reverse_geocode.mjs",
+      "require": "./bigdatacloud_reverse_geocode.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bigdatacloud_reverse_geocode.js",
+    "bigdatacloud_reverse_geocode.cjs",
+    "bigdatacloud_reverse_geocode.mjs",
+    "index.d.ts",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "keywords": [
     "reverse-geocoding",
     "geolocation",
@@ -12,7 +30,8 @@
     "bigdatacloud",
     "free",
     "no-api-key",
-    "client-side"
+    "client-side",
+    "browser"
   ],
   "author": "BigDataCloud Pty Ltd",
   "license": "MIT",
@@ -20,5 +39,18 @@
     "type": "git",
     "url": "git+https://github.com/bigdatacloudapi/js-reverse-geocode-client.git"
   },
-  "homepage": "https://www.bigdatacloud.com"
+  "homepage": "https://www.bigdatacloud.com",
+  "bugs": {
+    "url": "https://github.com/bigdatacloudapi/js-reverse-geocode-client/issues"
+  },
+  "scripts": {
+    "sync": "cp bigdatacloud_reverse_geocode.cjs bigdatacloud_reverse_geocode.js",
+    "test": "node test/test.mjs",
+    "lint": "eslint *.cjs *.mjs *.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "typescript": "^5.3.3"
+  }
 }

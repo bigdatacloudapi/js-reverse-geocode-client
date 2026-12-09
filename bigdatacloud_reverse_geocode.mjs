@@ -6,10 +6,10 @@
  *
  * This API is for resolving the current, real-time location of the calling device only.
  * Pre-stored, cached, or externally-sourced coordinates are NOT permitted.
- * Violations result in a 402 error and IP ban.
+ * Violations result in a 402 error and temporary IP ban.
  *
  * GPS-first with automatic IP-based fallback when GPS is denied. No API key required.
- * For legacy script tag usage, see bigdatacloud_reverse_geocode.js
+ * For script tag usage, see bigdatacloud_reverse_geocode.js
  */
 
 export default class BDCReverseGeocode {
@@ -18,6 +18,11 @@ export default class BDCReverseGeocode {
     endpoint = 'reverse-geocode-client',
     server = 'api.bigdatacloud.net'
   ) {
+    // Check browser environment when instantiated, not at import time
+    if (typeof window === 'undefined' || typeof fetch === 'undefined') {
+      throw new Error('bigdatacloud-reverse-geocode-client: This library is for browser use only. For server-side geocoding, use the BigDataCloud API with an API key: https://www.bigdatacloud.com/docs/sdks');
+    }
+    
     this.localityLanguage = localityLanguage;
     this.endpoint = endpoint;
     this.server = server;
@@ -44,10 +49,17 @@ export default class BDCReverseGeocode {
   async _callApi(params = {}) {
     const url = this._buildUrl(params);
     const response = await fetch(url);
+    
+    if (response.status === 402) {
+      const text = await response.text();
+      throw new Error(`BigDataCloud: Fair use policy violation (HTTP 402). Your IP has been temporarily banned. See https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api - ${text}`);
+    }
+    
     if (!response.ok) {
       const text = await response.text();
-      throw new Error(`API error ${response.status}: ${text}`);
+      throw new Error(`BigDataCloud API error ${response.status}: ${text}`);
     }
+    
     return response.json();
   }
 
@@ -78,16 +90,19 @@ export default class BDCReverseGeocode {
    * @returns {Promise<Object>} Location data
    */
   async detect() {
+    let coords;
     try {
-      const coords = await this._getGpsCoordinates();
-      return this._callApi({
-        latitude: parseFloat(coords.latitude.toFixed(5)),
-        longitude: parseFloat(coords.longitude.toFixed(5)),
-      });
-    } catch {
+      coords = await this._getGpsCoordinates();
+    } catch (err) {
       // GPS denied or unavailable — fall back to IP geolocation
       return this._callApi();
     }
+    
+    // GPS succeeded — use coordinates
+    return this._callApi({
+      latitude: parseFloat(coords.latitude.toFixed(5)),
+      longitude: parseFloat(coords.longitude.toFixed(5)),
+    });
   }
 
   /**
@@ -99,11 +114,14 @@ export default class BDCReverseGeocode {
     if (typeof cb !== 'function') return false;
 
     this._getGpsCoordinates()
-      .then((coords) => this._callApi({
-        latitude: parseFloat(coords.latitude.toFixed(5)),
-        longitude: parseFloat(coords.longitude.toFixed(5)),
-      }))
-      .catch(() => this._callApi())  // GPS denied — IP fallback
+      .then(
+        (coords) => ({
+          latitude: parseFloat(coords.latitude.toFixed(5)),
+          longitude: parseFloat(coords.longitude.toFixed(5)),
+        }),
+        () => null
+      )
+      .then((params) => this._callApi(params || undefined))
       .then((result) => cb(result))
       .catch((err) => { console.error(err); cb(false); });
   }
