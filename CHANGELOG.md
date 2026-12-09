@@ -16,8 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - TypeScript type definitions (`index.d.ts`) with complete API and response field documentation
-- Proper `package.json` exports map supporting ESM, CommonJS, and script tag usage
-- Explicit export for `bigdatacloud_reverse_geocode.js` to maintain backwards compatibility with existing script-tag users
+- Proper `package.json` exports map supporting ESM and CommonJS
+- Script-tag file `bigdatacloud_reverse_geocode.js` is still shipped for CDN users (not exposed as a module export)
 - Comprehensive unit tests with mocked dependencies and recorded API fixtures (no live API calls)
 - GitHub Actions CI workflow with linting, type checking, and testing on Node.js 22 and 24
 - GitHub Actions release workflow with npm trusted publishing (OIDC provenance) using Node.js 24

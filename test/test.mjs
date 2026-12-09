@@ -255,6 +255,51 @@ async function runTests() {
     });
   });
 
+  await test('getClientLocation() with 402 makes only one fetch call', async () => {
+    const BDCModule = await import(`../bigdatacloud_reverse_geocode.mjs?t=${Date.now()}`);
+    const BDCReverseGeocode = BDCModule.default;
+    
+    // Mock successful GPS
+    Object.defineProperty(globalThis, 'navigator', {
+      value: {
+        geolocation: {
+          getCurrentPosition: (success, _error, _options) => {
+            success({
+              coords: { latitude: -34.9285, longitude: 138.6007 }
+            });
+          }
+        }
+      },
+      writable: true,
+      configurable: true
+    });
+    
+    // Track fetch calls
+    let fetchCallCount = 0;
+    globalThis.fetch = async () => {
+      fetchCallCount++;
+      return {
+        ok: false,
+        status: 402,
+        text: async () => JSON.stringify(fixtures.fairUseViolation.response)
+      };
+    };
+    
+    const geo = new BDCReverseGeocode();
+    
+    return new Promise((resolve, reject) => {
+      geo.getClientLocation((result) => {
+        try {
+          assert(result === false, 'Should receive false on 402');
+          assert(fetchCallCount === 1, `Should make exactly 1 fetch call, made ${fetchCallCount}`);
+          resolve();
+        } catch (err) {
+          reject(err);
+        }
+      });
+    });
+  });
+
   await test('Ocean coordinates return empty strings for city/country', async () => {
     const BDCModule = await import(`../bigdatacloud_reverse_geocode.mjs?t=${Date.now()}`);
     const BDCReverseGeocode = BDCModule.default;

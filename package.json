@@ -12,7 +12,6 @@
       "import": "./bigdatacloud_reverse_geocode.mjs",
       "require": "./bigdatacloud_reverse_geocode.cjs"
     },
-    "./bigdatacloud_reverse_geocode.js": "./bigdatacloud_reverse_geocode.js",
     "./package.json": "./package.json"
   },
   "files": [
@@ -45,7 +44,7 @@
     "url": "https://github.com/bigdatacloudapi/js-reverse-geocode-client/issues"
   },
   "scripts": {
-    "prebuild": "cp bigdatacloud_reverse_geocode.cjs bigdatacloud_reverse_geocode.js",
+    "sync": "cp bigdatacloud_reverse_geocode.cjs bigdatacloud_reverse_geocode.js",
     "test": "node test/test.mjs",
     "lint": "eslint *.cjs *.mjs *.js",
     "typecheck": "tsc --noEmit"

@@ -114,23 +114,16 @@ export default class BDCReverseGeocode {
     if (typeof cb !== 'function') return false;
 
     this._getGpsCoordinates()
-      .then((coords) => {
-        // GPS succeeded — use coordinates
-        return this._callApi({
+      .then(
+        (coords) => ({
           latitude: parseFloat(coords.latitude.toFixed(5)),
           longitude: parseFloat(coords.longitude.toFixed(5)),
-        });
-      })
-      .catch((_err) => {
-        // GPS denied or unavailable — fall back to IP geolocation
-        return this._callApi();
-      })
+        }),
+        () => null
+      )
+      .then((params) => this._callApi(params || undefined))
       .then((result) => cb(result))
-      .catch((err) => {
-        // API error (e.g., 402)
-        console.error(err);
-        cb(false);
-      });
+      .catch((err) => { console.error(err); cb(false); });
   }
 
   /**
